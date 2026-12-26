@@ -12,6 +12,7 @@ export const FLAGS = {
     // Intentionally false on main — News content isn't ready for a public
     // audience yet. Left true here so it can still be reviewed on staging.
     news: true,
+    uniformShop: true,
   },
 
   /** Individual features within a page that can be hidden. */
