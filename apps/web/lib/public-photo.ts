@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 /**
  * True when a file in public exists at build time. Event photos stay out of the
- * repository until photo consent is confirmed, so pages must read well without them.
+ * public repository until photo consent is confirmed, so pages must read well without them.
  */
 export function hasPublicPhoto(src: string): boolean {
   return existsSync(join(process.cwd(), 'public', src))
