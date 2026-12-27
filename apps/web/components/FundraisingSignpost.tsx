@@ -6,15 +6,12 @@ interface FundraisingSignpostProps {
   label?: string
   /** Point to the next fair rather than the next event of any size */
   majorOnly?: boolean
-  /** Turn off on the page that already lists every event */
-  showAllLink?: boolean
 }
 
 /** Points to the next fundraising event. Shows nothing when there isn't one. */
 export function FundraisingSignpost({
   label = 'Our next fundraising event',
   majorOnly = false,
-  showAllLink = true,
 }: FundraisingSignpostProps) {
   const event = getNextEvent({ majorOnly })
   if (!FLAGS.pages.fundraising || !event) return null
@@ -28,7 +25,7 @@ export function FundraisingSignpost({
         message={event.summary}
         href={`/fundraising/${event.slug}`}
         linkText="See how to help"
-        moreHref={showAllLink ? '/fundraising' : undefined}
+        moreHref="/fundraising"
         moreText="See the full year"
       />
     </div>

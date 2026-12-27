@@ -1,9 +1,13 @@
+import type { EventKind, EventTheme } from '@73rd/ui'
+
 interface EventBasics {
   /** Page address: /fundraising/<slug>. Keep it the same every year so posters still work. */
   slug: string
   name: string
-  /** The summer and winter fairs */
-  major?: boolean
+  /** Sets the colour: 'major' (purple), 'sponsored' (orange) or 'minor' (teal) */
+  kind: EventKind
+  /** The picture on the card and event page */
+  theme: EventTheme
   /** One sentence, used on cards and signposts */
   summary: string
   about: readonly string[]
@@ -52,6 +56,8 @@ export const FUNDRAISING = {
     {
       slug: 'spring-raffle',
       name: 'Spring raffle',
+      kind: 'minor',
+      theme: 'raffle',
       summary: 'A raffle at our family evening, with prizes given by local businesses.',
       about: [
         'Our first event of the year is a raffle, held during a family evening at the hall. Tickets are sold and drawn on the night.',
@@ -67,6 +73,8 @@ export const FUNDRAISING = {
     {
       slug: 'sponsored-walk',
       name: 'Leaders’ sponsored walk',
+      kind: 'sponsored',
+      theme: 'walk',
       summary: 'Our leaders take on a long walk in the Peak District, sponsored by you.',
       about: [
         'Our leaders spend their evenings helping young people take on challenges. This time it’s their turn.',
@@ -82,7 +90,8 @@ export const FUNDRAISING = {
     {
       slug: 'summer-fair',
       name: 'Summer fair',
-      major: true,
+      kind: 'major',
+      theme: 'summer',
       summary: 'Stalls, games and food for the whole community, run by our volunteers.',
       about: [
         'The summer fair is one of our two big events of the year. Everyone is welcome, whether or not you have a child in Scouts.',
@@ -98,6 +107,8 @@ export const FUNDRAISING = {
     {
       slug: 'quiz-night',
       name: 'Family quiz night',
+      kind: 'minor',
+      theme: 'quiz',
       summary: 'A relaxed evening of questions for teams of all ages.',
       about: ['Bring a team or join one on the night. There’ll be rounds for children as well as adults.'],
       help: ['Bring a team', 'Write a round of questions', 'Help set up'],
@@ -107,7 +118,8 @@ export const FUNDRAISING = {
     {
       slug: 'winter-fair',
       name: 'Winter fair',
-      major: true,
+      kind: 'major',
+      theme: 'winter',
       summary: 'Gifts, crafts and festive food to finish our fundraising year.',
       about: [
         'The winter fair is our second big event, held in the run-up to Christmas and open to everyone.',
@@ -142,6 +154,6 @@ export function getEvent(slug: string): FundraisingEvent | undefined {
 /** The first event that isn't finished */
 export function getNextEvent({ majorOnly = false } = {}): FundraisingEvent | undefined {
   return FUNDRAISING.events.find(
-    (event) => event.stage !== 'finished' && (!majorOnly || event.major),
+    (event) => event.stage !== 'finished' && (!majorOnly || event.kind === 'major'),
   )
 }

@@ -1,24 +1,23 @@
 import { render, screen } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
-import { SECTIONS } from '@73rd/tokens'
-import { SectionProvider } from '../../context/SectionProvider'
 import { EventCard } from './EventCard'
 
 expect.extend(toHaveNoViolations)
 
 const props = {
   name: 'Summer fair',
-  when: 'Early summer 2027',
   summary: 'Stalls and games.',
+  kind: 'major',
+  theme: 'summer',
   stage: 'planned',
   href: '/fundraising/summer-fair',
 } as const
 
 describe('EventCard', () => {
-  it('links the event name to its page and shows when and what stage', () => {
+  it('links the event name to its page and names its kind and stage', () => {
     render(<EventCard {...props} />)
     expect(screen.getByRole('link', { name: 'Summer fair' })).toHaveAttribute('href', props.href)
-    expect(screen.getByText('Early summer 2027')).toBeInTheDocument()
+    expect(screen.getByText('Major event')).toBeInTheDocument()
     expect(screen.getByText('Planned')).toBeInTheDocument()
   })
 
@@ -29,25 +28,18 @@ describe('EventCard', () => {
     expect(screen.getByText('£350 raised')).toBeInTheDocument()
   })
 
-  it.each(SECTIONS.map(({ slug, colour }) => [slug, colour] as const))(
-    'uses the %s colour',
-    (slug, colour) => {
-      const { container } = render(
-        <SectionProvider section={slug}>
-          <EventCard {...props} />
-        </SectionProvider>,
-      )
-      expect(container.querySelector(`.${colour}`)).toBeInTheDocument()
-    },
-  )
-
-  it('has no axe violations', async () => {
+  it.each([
+    ['major', 'border-scout-purple'],
+    ['sponsored', 'border-scout-orange'],
+    ['minor', 'border-scout-teal'],
+  ] as const)('uses the %s colour and has no axe violations', async (kind, border) => {
     const { container } = render(
       <main>
         <h2>Events</h2>
-        <EventCard {...props} />
+        <EventCard {...props} kind={kind} />
       </main>,
     )
+    expect(screen.getByRole('article')).toHaveClass(border)
     expect(await axe(container)).toHaveNoViolations()
   })
 })

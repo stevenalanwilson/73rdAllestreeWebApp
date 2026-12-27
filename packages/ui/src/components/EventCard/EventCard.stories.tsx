@@ -8,8 +8,9 @@ const meta: Meta<typeof EventCard> = {
   component: EventCard,
   args: {
     name: 'Summer fair',
-    when: 'Early summer 2027',
     summary: 'Stalls, games and food for the whole community.',
+    kind: 'major',
+    theme: 'summer',
     stage: 'planned',
     href: '#',
   },
@@ -18,6 +19,16 @@ export default meta
 
 type Story = StoryObj<typeof EventCard>
 
+export const Major: Story = {}
+export const Sponsored: Story = {
+  args: { name: 'Sponsored walk', kind: 'sponsored', theme: 'walk', stage: 'get-involved' },
+}
+export const Minor: Story = { args: { name: 'Quiz night', kind: 'minor', theme: 'quiz' } }
+export const Finished: Story = {
+  args: { name: 'Raffle', kind: 'minor', theme: 'raffle', stage: 'finished', result: '£350 raised' },
+}
+
+/** Event colours mean the same thing everywhere, so they don't change with the section. */
 const inSection = (section: SectionSlug): Story => ({
   decorators: [
     (Story) => (
@@ -28,14 +39,6 @@ const inSection = (section: SectionSlug): Story => ({
   ],
 })
 
-export const Planned: Story = {}
-export const DateConfirmed: Story = {
-  args: { stage: 'date-confirmed', when: 'Saturday 3 July 2027' },
-}
-export const Finished: Story = {
-  args: { stage: 'finished', when: 'Saturday 3 July 2027', result: '£350 raised' },
-}
-
 export const InSquirrels: Story = inSection('squirrels')
 export const InBeavers: Story = inSection('beavers')
 export const InCubs: Story = inSection('cubs')
@@ -44,7 +47,7 @@ export const InScouts: Story = inSection('scouts')
 export const Dark: Story = {
   decorators: [
     (Story) => (
-      <div className="dark">
+      <div className="dark bg-scout-navy p-4">
         <Story />
       </div>
     ),

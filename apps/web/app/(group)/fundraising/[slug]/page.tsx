@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { EventStageBadge } from '@73rd/ui'
+import { EVENT_KIND_PANELS, EventArtwork, EventKindLabel, EventStageBadge } from '@73rd/ui'
 import { FundraisingExampleNotice } from '@/components/FundraisingExampleNotice'
 import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 import { requirePageFlag } from '@/lib/flags'
@@ -43,16 +43,29 @@ export default async function FundraisingEventPage({ params }: EventPageProps) {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero */}
-      <section aria-label={`${event.name} hero`} className="bg-scout-purple py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/fundraising"
-            className="inline-flex min-h-11 items-center font-semibold text-white underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            All fundraising events
-          </Link>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{event.name}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/90">{event.summary}</p>
+      <section
+        aria-label={`${event.name} hero`}
+        className={`${EVENT_KIND_PANELS[event.kind]} relative flex flex-col overflow-hidden md:block`}
+      >
+        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+          <div className="md:w-1/2 md:pr-8">
+            <Link
+              href="/fundraising"
+              className="inline-flex min-h-11 items-center font-semibold underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+            >
+              All fundraising events
+            </Link>
+            <div className="mt-4">
+              <EventKindLabel kind={event.kind} />
+            </div>
+            <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {event.name}
+            </h1>
+            <p className="mt-4 text-lg">{event.summary}</p>
+          </div>
+        </div>
+        <div className="aspect-video md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-1/2 md:max-w-2xl">
+          <EventArtwork theme={event.theme} />
         </div>
       </section>
 

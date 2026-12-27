@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { EventCard } from '@73rd/ui'
+import { EventTimeline } from '@73rd/ui'
 import { FundraisingExampleNotice } from '@/components/FundraisingExampleNotice'
-import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 import { requirePageFlag } from '@/lib/flags'
 import { FUNDRAISING, getEventWhen } from '@/lib/fundraising-config'
 
@@ -46,13 +45,9 @@ export default function FundraisingPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
         <FundraisingExampleNotice />
-      </div>
 
-      <FundraisingSignpost showAllLink={false} />
-
-      <div className="mx-auto max-w-7xl space-y-16 px-4 pb-16 sm:px-6 lg:px-8">
         {/* The year */}
         <section aria-labelledby="year-heading">
           <h2 id="year-heading" className="text-3xl font-extrabold text-scout-navy">
@@ -62,20 +57,18 @@ export default function FundraisingPage() {
             We share roughly when each event will be at the start of the year, then add the date,
             time and place as soon as they’re confirmed.
           </p>
-          <ol role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {events.map((event) => (
-              <li key={event.slug}>
-                <EventCard
-                  name={event.name}
-                  when={getEventWhen(event)}
-                  summary={event.summary}
-                  stage={event.stage}
-                  href={`/fundraising/${event.slug}`}
-                  result={event.stage === 'finished' ? `${event.raised} raised` : undefined}
-                />
-              </li>
-            ))}
-          </ol>
+          <EventTimeline
+            events={events.map((event) => ({
+              name: event.name,
+              when: getEventWhen(event),
+              summary: event.summary,
+              kind: event.kind,
+              theme: event.theme,
+              stage: event.stage,
+              href: `/fundraising/${event.slug}`,
+              result: event.stage === 'finished' ? `${event.raised} raised` : undefined,
+            }))}
+          />
         </section>
 
         {/* Where the money goes */}
