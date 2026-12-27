@@ -73,7 +73,7 @@ export default function FundraisingPage() {
       </div>
 
       {/* Where the money goes */}
-      <section aria-labelledby="money-heading" className="bg-scout-navy py-16 text-white lg:py-20">
+      <section aria-labelledby="money-heading" className="bg-gray-200 py-16 text-scout-navy lg:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <div className="relative aspect-video overflow-hidden rounded-2xl">
             <Image
