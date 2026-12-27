@@ -20,6 +20,7 @@ type Story = StoryObj<typeof EventPhotoCard>
 export const Major: Story = {}
 export const Sponsored: Story = { args: { kind: 'sponsored' } }
 export const Minor: Story = { args: { kind: 'minor' } }
+export const WithoutPhoto: Story = { args: { children: undefined } }
 
 /** Event colours mean the same thing everywhere, so they don't change with the section. */
 const inSection = (section: SectionSlug): Story => ({

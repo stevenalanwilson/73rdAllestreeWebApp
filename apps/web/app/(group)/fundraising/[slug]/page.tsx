@@ -13,6 +13,7 @@ import { FundraisingExampleNotice } from '@/components/FundraisingExampleNotice'
 import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 import { requirePageFlag } from '@/lib/flags'
 import { FUNDRAISING, getEvent, getEventWhen } from '@/lib/fundraising-config'
+import { hasPublicPhoto } from '@/lib/public-photo'
 
 interface EventPageProps {
   params: Promise<{ slug: string }>
@@ -127,7 +128,7 @@ export default async function FundraisingEventPage({ params }: EventPageProps) {
           </div>
         </div>
 
-        {event.leadPhoto && (
+        {event.leadPhoto && hasPublicPhoto(event.leadPhoto.src) && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[2/1]">
             <Image
               src={event.leadPhoto.src}
@@ -148,13 +149,15 @@ export default async function FundraisingEventPage({ params }: EventPageProps) {
               {event.highlights.map(({ title, detail, photo }) => (
                 <li key={title}>
                   <EventPhotoCard title={title} detail={detail} kind={event.kind}>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
-                    />
+                    {hasPublicPhoto(photo.src) && (
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    )}
                   </EventPhotoCard>
                 </li>
               ))}
@@ -167,15 +170,17 @@ export default async function FundraisingEventPage({ params }: EventPageProps) {
             aria-labelledby="good-to-know-heading"
             className={`${EVENT_KIND_PANELS[event.kind]} flex flex-col overflow-hidden rounded-3xl shadow-md lg:flex-row`}
           >
-            <div className="relative aspect-[4/3] lg:w-1/2">
-              <Image
-                src={event.goodToKnow.photo.src}
-                alt={event.goodToKnow.photo.alt}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+            {hasPublicPhoto(event.goodToKnow.photo.src) && (
+              <div className="relative aspect-[4/3] lg:w-1/2">
+                <Image
+                  src={event.goodToKnow.photo.src}
+                  alt={event.goodToKnow.photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
             <div className="flex flex-1 flex-col justify-center p-6 sm:p-10">
               <h2 id="good-to-know-heading" className="text-3xl font-extrabold sm:text-4xl">
                 {event.goodToKnow.title}

@@ -21,6 +21,9 @@ COPY --from=deps /app/apps/web/node_modules     ./apps/web/node_modules
 COPY --from=deps /app/packages/ui/node_modules  ./packages/ui/node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Set to "true" to keep a demonstration copy out of search results
+ARG DEMO_SITE
+ENV DEMO_SITE=$DEMO_SITE
 RUN pnpm --dir apps/web build
 
 # ── Stage 4: runner — minimal production image ────────────────────────────────

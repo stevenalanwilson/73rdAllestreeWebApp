@@ -22,4 +22,10 @@ describe('EventPhotoCard', () => {
     expect(screen.getByRole('img', { name: 'A table of bottles' })).toBeInTheDocument()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('shows only the text when there is no photo', () => {
+    render(<EventPhotoCard title="Tombola" detail="Pick a ticket." kind="major" />)
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(screen.getByRole('article').children).toHaveLength(1)
+  })
 })
