@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { getSectionConfig } from '@73rd/tokens'
 import { SectionProvider, UnitSection, useSectionTheme } from '@73rd/ui'
+import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 import { requireSectionFlag } from '@/lib/flags'
 
 const config = getSectionConfig('beavers')
@@ -350,6 +351,8 @@ export default function BeaversPage() {
           </dl>
         </div>
       </section>
+
+      <FundraisingSignpost />
 
       {/* Join CTA */}
       <section

@@ -20,6 +20,7 @@ const BASE_NAV_ITEMS: NavItemConfig[] = [
   { label: 'Out & About',  href: '/out-and-about' },
   { label: 'Hall Booking', href: '/hall-booking' },
   { label: 'Our Vehicles', href: '/our-vehicles' },
+  ...(FLAGS.pages.fundraising ? [{ label: 'Fundraising', href: '/fundraising' }] : []),
   ...(FLAGS.pages.uniformShop ? [{ label: 'Uniform', href: '/uniform' }] : []),
   ...(FLAGS.pages.news ? [{ label: 'News', href: '/news' }] : []),
   { label: 'Contact',      href: '/contact' },

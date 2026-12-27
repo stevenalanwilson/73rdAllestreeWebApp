@@ -298,6 +298,7 @@ export default function ContactPage() {
               <option value="scouts">Joining — Scouts (Ages 10.5–14)</option>
               <option value="hall-booking">Hall booking</option>
               <option value="vehicle-booking">Vehicle booking</option>
+              <option value="fundraising">Fundraising events</option>
               <option value="general">General enquiry</option>
             </select>
             {fieldError('enquiryType') && (

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 
 export const metadata: Metadata = {
   title: 'Hall Hire — 73rd Allestree Scout Group',
@@ -201,6 +202,8 @@ export default function HallBookingPage() {
           </div>
         </div>
       </section>
+
+      <FundraisingSignpost majorOnly label="Local group or business? Join in at our next fair" />
 
     </div>
   )

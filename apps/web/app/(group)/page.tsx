@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { SECTIONS } from '@73rd/tokens'
 import { HomeHero } from '@/components/HomeHero'
+import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 import { FLAGS } from '@/lib/flags'
 
 export const metadata: Metadata = {
@@ -92,6 +93,8 @@ export default function HomePage() {
           })}
         </ul>
       </section>
+
+      <FundraisingSignpost />
 
       {/* Skills */}
       <section

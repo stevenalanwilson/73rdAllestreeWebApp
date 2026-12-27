@@ -14,6 +14,12 @@ export { UniformItemCard } from './components/UniformItemCard'
 export type { UniformItemCardProps, UniformSize } from './components/UniformItemCard'
 export { StatusMessage } from './components/StatusMessage'
 export type { StatusMessageProps, StatusLevel } from './components/StatusMessage'
+export { EventStageBadge, EVENT_STAGE_LABELS } from './primitives/EventStageBadge'
+export type { EventStage, EventStageBadgeProps } from './primitives/EventStageBadge'
+export { EventCard } from './components/EventCard'
+export type { EventCardProps } from './components/EventCard'
+export { EventSignpost } from './components/EventSignpost'
+export type { EventSignpostProps } from './components/EventSignpost'
 
 // Re-export tokens types for consumer convenience
 export type {

@@ -12,6 +12,9 @@ export const FLAGS = {
     // Off everywhere until real articles replace the placeholders.
     news: false,
     uniformShop: true,
+    // On for the committee demonstration only. The events are made up, so turn
+    // this off before merging unless fundraising-config.ts has the real plan.
+    fundraising: true,
   },
 
   /** Individual features within a page that can be hidden. */

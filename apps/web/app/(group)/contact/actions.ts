@@ -21,6 +21,7 @@ const ENQUIRY_LABELS: Record<string, string> = {
   scouts:          'Joining — Scouts (Ages 10.5–14)',
   'hall-booking':  'Hall booking',
   'vehicle-booking': 'Vehicle booking',
+  fundraising:     'Fundraising events',
   general:         'General enquiry',
 }
 

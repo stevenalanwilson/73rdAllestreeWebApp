@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { PhotoGallery } from '@73rd/ui'
 import type { PhotoItem } from '@73rd/ui'
+import { FundraisingSignpost } from '@/components/FundraisingSignpost'
 
 export const metadata: Metadata = { title: 'Out & About' }
 
@@ -97,6 +98,8 @@ export default function OutAndAboutPage() {
           ))}
         </ul>
       </section>
+
+      <FundraisingSignpost label="Help fund what we do next" />
 
       {/* Photo gallery */}
       <section
