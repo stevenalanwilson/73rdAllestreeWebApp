@@ -45,7 +45,7 @@ export default function FundraisingPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-16 px-4 pb-20 pt-12 sm:px-6 lg:px-8">
         <FundraisingExampleNotice />
 
         {/* The year */}
@@ -70,12 +70,11 @@ export default function FundraisingPage() {
             }))}
           />
         </section>
+      </div>
 
-        {/* Where the money goes */}
-        <section
-          aria-labelledby="money-heading"
-          className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
-        >
+      {/* Where the money goes */}
+      <section aria-labelledby="money-heading" className="bg-scout-navy py-16 text-white lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <div className="relative aspect-video overflow-hidden rounded-2xl">
             <Image
               src="/images/hall-booking/interior.jpg"
@@ -86,34 +85,36 @@ export default function FundraisingPage() {
             />
           </div>
           <div>
-            <h2 id="money-heading" className="text-3xl font-extrabold text-scout-navy">
+            <h2 id="money-heading" className="text-3xl font-extrabold">
               Where the money goes
             </h2>
-            <p className="mt-4 text-lg text-gray-700">{purpose}</p>
+            <p className="mt-4 text-lg">{purpose}</p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Ways to help */}
-        <section aria-labelledby="help-heading">
-          <h2 id="help-heading" className="text-3xl font-extrabold text-scout-navy">
+      {/* Ways to help */}
+      <section aria-labelledby="help-heading" className="bg-group-red py-16 text-white lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="help-heading" className="text-3xl font-extrabold">
             How you can help
           </h2>
           <ul role="list" className="mt-6 grid gap-8 sm:grid-cols-3">
             {WAYS_TO_HELP.map(({ title, detail }) => (
               <li key={title}>
-                <h3 className="text-lg font-bold text-scout-navy">{title}</h3>
-                <p className="mt-1 text-gray-600">{detail}</p>
+                <h3 className="text-lg font-bold">{title}</h3>
+                <p className="mt-1">{detail}</p>
               </li>
             ))}
           </ul>
           <a
             href="/contact"
-            className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-group-red px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scout-purple"
+            className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-group-red transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Offer to help
           </a>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   )
 }
