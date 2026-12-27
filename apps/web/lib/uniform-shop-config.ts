@@ -28,7 +28,7 @@ const SIZES: readonly UniformSize[] = [{ label: 'S' }, { label: 'M' }, { label: 
  */
 export const UNIFORM_SHOP = {
   /** Address that order emails are sent to */
-  orderEmail: 'GSL@73DerbyScouts.org.uk',
+  orderEmail: 'uniform@73derbyscouts.org.uk',
 
   stockNotice: {
     /** Traffic light colour: 'green', 'amber' or 'red' */
@@ -45,7 +45,6 @@ export const UNIFORM_SHOP = {
     { section: 'beavers',   name: 'Polo Shirt', sizes: SIZES },
     { section: 'cubs',      name: 'Jumper',     sizes: SIZES },
     { section: 'cubs',      name: 'Polo Shirt', sizes: SIZES },
-    { section: 'scouts',    name: 'Jumper',     sizes: SIZES },
-    { section: 'scouts',    name: 'Polo Shirt', sizes: SIZES },
+    { section: 'scouts',    name: 'Shirt',      sizes: SIZES },
   ] as UniformItem[],
 } as const
