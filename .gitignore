@@ -29,3 +29,6 @@ Thumbs.db
 
 # Claude Code internal files
 .claude/
+
+# Public repository: keep event photos out until photo consent is confirmed
+/apps/web/public/images/fundraising/
