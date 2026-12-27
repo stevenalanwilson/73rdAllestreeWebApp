@@ -16,10 +16,17 @@ export { StatusMessage } from './components/StatusMessage'
 export type { StatusMessageProps, StatusLevel } from './components/StatusMessage'
 export { EventStageBadge, EVENT_STAGE_LABELS } from './primitives/EventStageBadge'
 export type { EventStage, EventStageBadgeProps } from './primitives/EventStageBadge'
-export { EventKindLabel, EVENT_KIND_LABELS, EVENT_KIND_PANELS } from './primitives/EventKindLabel'
+export {
+  EventKindLabel,
+  EVENT_KIND_BORDERS,
+  EVENT_KIND_LABELS,
+  EVENT_KIND_PANELS,
+} from './primitives/EventKindLabel'
 export type { EventKind, EventKindLabelProps } from './primitives/EventKindLabel'
 export { EventArtwork } from './primitives/EventArtwork'
 export type { EventTheme, EventArtworkProps } from './primitives/EventArtwork'
+export { EventPhotoCard } from './components/EventPhotoCard'
+export type { EventPhotoCardProps } from './components/EventPhotoCard'
 export { EventTimeline } from './components/EventTimeline'
 export type { EventTimelineProps, TimelineEvent } from './components/EventTimeline'
 export { EventCard } from './components/EventCard'

@@ -25,6 +25,12 @@ export const EVENT_KIND_PANELS: Record<EventKind, string> = {
   minor: 'bg-scout-teal text-scout-navy',
 }
 
+export const EVENT_KIND_BORDERS: Record<EventKind, string> = {
+  major: 'border-scout-purple',
+  sponsored: 'border-scout-orange',
+  minor: 'border-scout-teal',
+}
+
 /** Names the kind of event in words, so the meaning never relies on colour */
 export const EventKindLabel: FC<EventKindLabelProps> = ({ kind }) => (
   <span

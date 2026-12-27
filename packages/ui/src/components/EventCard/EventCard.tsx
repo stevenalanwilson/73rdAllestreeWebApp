@@ -1,6 +1,11 @@
 import { type FC } from 'react'
 import { EventArtwork, type EventTheme } from '../../primitives/EventArtwork'
-import { EventKindLabel, EVENT_KIND_PANELS, type EventKind } from '../../primitives/EventKindLabel'
+import {
+  EventKindLabel,
+  EVENT_KIND_BORDERS,
+  EVENT_KIND_PANELS,
+  type EventKind,
+} from '../../primitives/EventKindLabel'
 import { EventStageBadge, type EventStage } from '../../primitives/EventStageBadge'
 
 export interface EventCardProps {
@@ -13,12 +18,6 @@ export interface EventCardProps {
   href: string
   /** Extra line for finished events, e.g. "£350 raised" */
   result?: string
-}
-
-const BORDERS: Record<EventKind, string> = {
-  major: 'border-scout-purple',
-  sponsored: 'border-scout-orange',
-  minor: 'border-scout-teal',
 }
 
 export const EventCard: FC<EventCardProps> = ({
@@ -34,7 +33,7 @@ export const EventCard: FC<EventCardProps> = ({
 
   return (
     <article
-      className={`${BORDERS[kind]} ${
+      className={`${EVENT_KIND_BORDERS[kind]} ${
         isMajor
           ? `${EVENT_KIND_PANELS.major} lg:min-h-80`
           : 'bg-white text-scout-navy lg:min-h-60 dark:bg-scout-navy dark:text-white'

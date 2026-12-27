@@ -1,5 +1,17 @@
 import type { EventKind, EventTheme } from '@73rd/ui'
 
+interface EventPhoto {
+  /** A file in public, e.g. '/images/fundraising/winter-fair/crowd.jpg' */
+  src: string
+  alt: string
+}
+
+interface EventFeature {
+  title: string
+  detail: string
+  photo: EventPhoto
+}
+
 interface EventBasics {
   /** Page address: /fundraising/<slug>. Keep it the same every year so posters still work. */
   slug: string
@@ -15,6 +27,12 @@ interface EventBasics {
   help: readonly string[]
   /** Rough time of year. Shown until there is a date. */
   season: string
+  /** Wide photo under the introduction (2:1) */
+  leadPhoto?: EventPhoto
+  /** "What to expect" cards (4:3 photos). Three or six fill the rows neatly. */
+  highlights?: readonly EventFeature[]
+  /** One practical thing to know before coming (4:3 photo) */
+  goodToKnow?: EventFeature
 }
 
 interface ConfirmedDetails {
@@ -120,11 +138,73 @@ export const FUNDRAISING = {
       name: 'Winter fair',
       kind: 'major',
       theme: 'winter',
-      summary: 'Gifts, crafts and festive food to finish our fundraising year.',
+      summary: 'Carols, stalls and treats under the lights to finish our fundraising year.',
       about: [
-        'The winter fair is our second big event, held in the run-up to Christmas and open to everyone.',
-        'Expect craft and gift stalls, festive food and games for children.',
+        'The winter fair is our second big event of the year. We fill the grounds with lights, music and stalls in the run-up to Christmas.',
+        'Everyone is welcome, whether or not you have a child in Scouts. Bring your family, friends and neighbours.',
       ],
+      leadPhoto: {
+        src: '/images/fundraising/winter-fair/crowd.jpg',
+        alt: 'A crowd gathered outside the hall at night, lit by a string of lights',
+      },
+      highlights: [
+        {
+          title: 'Carols with a live band',
+          detail: 'Wrap up warm and sing along to the classics.',
+          photo: {
+            src: '/images/fundraising/winter-fair/carol-band.jpg',
+            alt: 'A band in Christmas hats and jumpers, with flutes, clarinets and brass',
+          },
+        },
+        {
+          title: 'Bottle tombola',
+          detail: 'Pick a ticket and see what you win.',
+          photo: {
+            src: '/images/fundraising/winter-fair/bottle-tombola.jpg',
+            alt: 'Two smiling volunteers behind a table of bottles with numbered tickets',
+          },
+        },
+        {
+          title: 'Toy stall',
+          detail: 'Find a new home for a cuddly friend.',
+          photo: {
+            src: '/images/fundraising/winter-fair/toy-stall.jpg',
+            alt: 'Two young helpers in Scout neckers behind a table of soft toys',
+          },
+        },
+        {
+          title: 'Round the fire',
+          detail: 'Warm your hands over the glowing coals.',
+          photo: {
+            src: '/images/fundraising/winter-fair/round-the-fire.jpg',
+            alt: 'A child and two adults in festive outfits gathered round glowing coals',
+          },
+        },
+        {
+          title: 'Handmade paracord gifts',
+          detail: 'Key rings, bracelets and candy canes, all tied by hand.',
+          photo: {
+            src: '/images/fundraising/winter-fair/paracord-stall.jpg',
+            alt: 'A young stallholder behind a table of colourful paracord key rings and candy canes',
+          },
+        },
+        {
+          title: 'Popcorn and candyfloss',
+          detail: 'Freshly made, and gone just as quickly.',
+          photo: {
+            src: '/images/fundraising/winter-fair/popcorn-stall.jpg',
+            alt: 'A volunteer making candyfloss beside a machine full of popcorn',
+          },
+        },
+      ],
+      goodToKnow: {
+        title: 'Get your tokens first',
+        detail: 'Our stalls take tokens, so stop at the token stand when you arrive. You can leave a donation there too.',
+        photo: {
+          src: '/images/fundraising/winter-fair/token-stand.jpg',
+          alt: 'A volunteer in a chicken costume at the token and donations stand, beside a tree of white lights',
+        },
+      },
       help: ['Run a stall', 'Make something to sell', 'Volunteer for an hour on the day'],
       season: 'Before Christmas 2027',
       stage: 'planned',
