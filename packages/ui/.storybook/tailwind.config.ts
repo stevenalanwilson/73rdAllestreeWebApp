@@ -46,6 +46,15 @@ const config: Config = {
           pumas:   '#7A9E3B',
           jaguars: '#C4A000',
         },
+        // ── Status messages (traffic lights, same on every page) ─────────
+        status: {
+          green:         '#1E7B34',
+          'green-light': '#E6F4EA',
+          amber:         '#FFB000',
+          'amber-light': '#FFF5DB',
+          red:           '#C8102E',
+          'red-light':   '#FDEAEC',
+        },
       },
       fontFamily: {
         sans: ['Nunito Sans', 'system-ui', 'sans-serif'],
