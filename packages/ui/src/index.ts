@@ -11,7 +11,9 @@ export { UnitPage } from './components/UnitPage'
 export { UnitSection } from './components/UnitSection'
 export type { UnitSectionProps } from './components/UnitSection'
 export { UniformItemCard } from './components/UniformItemCard'
-export type { UniformItemCardProps } from './components/UniformItemCard'
+export type { UniformItemCardProps, UniformSize } from './components/UniformItemCard'
+export { StatusMessage } from './components/StatusMessage'
+export type { StatusMessageProps, StatusLevel } from './components/StatusMessage'
 
 // Re-export tokens types for consumer convenience
 export type {

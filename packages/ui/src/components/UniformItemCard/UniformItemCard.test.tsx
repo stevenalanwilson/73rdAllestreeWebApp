@@ -14,7 +14,7 @@ const renderCard = (section: SectionSlug = 'beavers', price?: string) =>
     <SectionProvider section={section}>
       <UniformItemCard
         name="Jumper"
-        sizes={['S', 'M', 'L']}
+        sizes={[{ label: 'S' }, { label: 'M' }, { label: 'L' }]}
         orderEmail="orders@example.org"
         price={price}
       />
@@ -65,6 +65,42 @@ describe('UniformItemCard', () => {
     unmount()
     renderCard()
     expect(screen.getByText('Price on request')).toBeInTheDocument()
+  })
+
+  it('shows who a size fits, and keeps the email to the size itself', async () => {
+    render(
+      <SectionProvider section="beavers">
+        <UniformItemCard
+          name="Jumper"
+          sizes={[{ label: 'S', fits: 'Ages 5–6' }]}
+          orderEmail="orders@example.org"
+        />
+      </SectionProvider>,
+    )
+    await userEvent.click(screen.getByRole('radio', { name: /^S\s*Ages 5–6$/ }))
+    expect(decodedHref()).toContain('Size: S\r\n')
+  })
+
+  it('shows a placeholder until there is a photo', () => {
+    renderCard()
+    expect(screen.getByText('Photo coming soon')).toBeInTheDocument()
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+  })
+
+  it('shows the photo, described by the item name', async () => {
+    const { container } = render(
+      <SectionProvider section="beavers">
+        <UniformItemCard
+          name="Jumper"
+          sizes={[{ label: 'S' }]}
+          orderEmail="orders@example.org"
+          photo="/jumper.jpg"
+        />
+      </SectionProvider>,
+    )
+    expect(screen.getByRole('img', { name: 'Beavers Jumper' })).toHaveAttribute('src', '/jumper.jpg')
+    expect(screen.queryByText('Photo coming soon')).not.toBeInTheDocument()
+    expect(await axe(container)).toHaveNoViolations()
   })
 
   it.each(SECTIONS.map((section) => section.slug))('has no axe violations in %s', async (slug) => {

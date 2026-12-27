@@ -1,6 +1,7 @@
 'use client'
 
 import { type FormEvent, useTransition, useState } from 'react'
+import { StatusMessage } from '@73rd/ui'
 import { submitContactForm } from './actions'
 
 interface FormValues {
@@ -178,14 +179,11 @@ export default function ContactPage() {
     return (
       <div className="min-h-screen bg-gray-50">
         {hero}
-        <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8" aria-label="Message sent">
-          <div className="rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
-            <p className="text-lg font-semibold text-green-800">Message sent!</p>
-            <p className="mt-2 text-sm text-green-700">
-              Thanks for getting in touch. We&apos;ll get back to you as soon as we can.
-            </p>
-          </div>
-        </section>
+        <div role="status" className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+          <StatusMessage status="green" title="Message sent!">
+            <p>Thanks for getting in touch. We&apos;ll get back to you as soon as we can.</p>
+          </StatusMessage>
+        </div>
       </div>
     )
   }
@@ -333,9 +331,9 @@ export default function ContactPage() {
           </div>
 
           {submitError && (
-            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              {submitError}
-            </p>
+            <div role="alert">
+              <StatusMessage status="red" title={submitError} />
+            </div>
           )}
 
           <button

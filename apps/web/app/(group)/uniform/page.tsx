@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SectionProvider, UniformItemCard } from '@73rd/ui'
+import { SectionProvider, StatusMessage, UniformItemCard } from '@73rd/ui'
 import { SECTIONS } from '@73rd/tokens'
 import { FLAGS, requirePageFlag } from '@/lib/flags'
 import { UNIFORM_SHOP } from '@/lib/uniform-shop-config'
@@ -52,49 +52,16 @@ export default function UniformPage() {
 
       <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* Stock notice */}
-        <section
-          aria-label="Stock notice"
-          className="rounded-2xl border-l-8 border-scout-purple bg-white p-6 shadow-sm"
-        >
-          <p className="text-lg font-bold text-scout-navy">{stockNotice.title}</p>
-          <p className="mt-1 text-gray-700">{stockNotice.detail}</p>
-        </section>
+        <StatusMessage status={stockNotice.status} title={stockNotice.title}>
+          <p>{stockNotice.detail}</p>
+        </StatusMessage>
 
-        {/* Items by section */}
-        {sectionsOnSale.map(({ section, sectionItems }) => (
-          <section key={section.slug} aria-labelledby={`${section.slug}-uniform`}>
-            <h2
-              id={`${section.slug}-uniform`}
-              className="text-3xl font-extrabold text-scout-navy"
-            >
-              {section.name}
-            </h2>
-            <p className="mb-6 mt-1 text-gray-600">{section.ageRange}</p>
-            <SectionProvider section={section.slug}>
-              <ul role="list" className="grid gap-6 sm:grid-cols-2">
-                {sectionItems.map((item) => (
-                  <li key={item.name}>
-                    <UniformItemCard
-                      name={item.name}
-                      sizes={item.sizes}
-                      price={item.price}
-                      orderEmail={orderEmail}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </SectionProvider>
-          </section>
-        ))}
-      </div>
-
-      {/* How to order */}
-      <section aria-labelledby="how-to-order-heading" className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 id="how-to-order-heading" className="mb-8 text-3xl font-extrabold text-scout-navy">
+        {/* How to order */}
+        <section aria-labelledby="how-to-order-heading">
+          <h2 id="how-to-order-heading" className="mb-6 text-3xl font-extrabold text-scout-navy">
             How to order
           </h2>
-          <ol role="list" className="grid gap-6 sm:grid-cols-3">
+          <ol role="list" className="grid gap-5 sm:grid-cols-3">
             {ORDER_STEPS.map(({ title, detail }, index) => (
               <li key={title} className="flex gap-4">
                 <span
@@ -110,18 +77,75 @@ export default function UniformPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-gray-700">
-            Email app didn’t open? Write to{' '}
-            <a
-              href={`mailto:${orderEmail}`}
-              className="break-words font-semibold text-scout-purple underline"
+          <ul role="list" className="mt-6 space-y-2 text-gray-700">
+            <li>
+              <strong>Want more than one item?</strong> Add it to the same email.
+            </li>
+            <li>
+              <strong>Not sure which size?</strong> Ask us in the email and we’ll help.
+            </li>
+            <li>
+              <strong>Email app didn’t open?</strong> Write to{' '}
+              <a
+                href={`mailto:${orderEmail}`}
+                className="break-words font-semibold text-scout-purple underline"
+              >
+                {orderEmail}
+              </a>{' '}
+              with the section, item and size you’d like.
+            </li>
+          </ul>
+        </section>
+
+        {/* Jump links */}
+        <nav aria-label="Uniform by section">
+          <ul role="list" className="flex flex-wrap gap-2">
+            {sectionsOnSale.map(({ section }) => (
+              <li key={section.slug}>
+                <a
+                  href={`#${section.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-lg border border-scout-purple bg-white px-4 text-sm font-semibold text-scout-purple hover:bg-scout-purple hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scout-purple"
+                >
+                  {section.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Items by section */}
+        {sectionsOnSale.map(({ section, sectionItems }) => (
+          <section
+            key={section.slug}
+            id={section.slug}
+            aria-labelledby={`${section.slug}-uniform`}
+            className="scroll-mt-6"
+          >
+            <h2
+              id={`${section.slug}-uniform`}
+              className="text-3xl font-extrabold text-scout-navy"
             >
-              {orderEmail}
-            </a>{' '}
-            with the section, item and size you’d like.
-          </p>
-        </div>
-      </section>
+              {section.name}
+            </h2>
+            <p className="mb-6 mt-1 text-gray-600">{section.ageRange}</p>
+            <SectionProvider section={section.slug}>
+              <ul role="list" className="grid gap-6 sm:grid-cols-2">
+                {sectionItems.map((item) => (
+                  <li key={item.name}>
+                    <UniformItemCard
+                      name={item.name}
+                      sizes={item.sizes}
+                      price={item.price}
+                      photo={item.photo}
+                      orderEmail={orderEmail}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </SectionProvider>
+          </section>
+        ))}
+      </div>
     </div>
   )
 }
