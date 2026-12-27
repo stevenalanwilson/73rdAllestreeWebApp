@@ -6,7 +6,7 @@ import { UNIFORM_SHOP } from '@/lib/uniform-shop-config'
 
 export const metadata: Metadata = {
   title: 'Uniform',
-  description: 'Order 73rd Allestree Scout Group jumpers and polo shirts by email.',
+  description: 'Order 73rd Allestree Scout Group uniform for every section by email.',
 }
 
 const ORDER_STEPS = [
@@ -45,7 +45,7 @@ export default function UniformPage() {
           </p>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Uniform</h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">
-            Jumpers and polo shirts for every section, ordered by email.
+            Uniform for every section, ordered by email.
           </p>
         </div>
       </section>
