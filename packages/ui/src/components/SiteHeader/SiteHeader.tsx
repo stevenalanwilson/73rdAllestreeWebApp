@@ -31,15 +31,15 @@ export const SiteHeader: FC<SiteHeaderProps> = ({ navItems, breadcrumbs = [] }) 
           <a
             href="/"
             aria-label="73rd Allestree Scout Group home"
-            className="flex shrink-0 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scout-purple"
+            className="flex min-w-0 items-center gap-2 rounded sm:gap-3 xl:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scout-purple"
           >
             <img
               src="/icons/scouts-logo.svg"
               alt="Scouts"
-              className="h-8 w-auto text-scout-purple dark:text-white"
+              className="h-8 w-auto shrink-0 text-scout-purple dark:text-white"
             />
             <span aria-hidden="true" className="select-none text-gray-300 dark:text-white/30">|</span>
-            <span className="text-lg font-bold text-scout-navy dark:text-white">
+            <span className="text-base font-bold leading-tight text-scout-navy dark:text-white sm:text-lg">
               73rd Allestree Scouts
             </span>
           </a>
@@ -64,7 +64,7 @@ export const SiteHeader: FC<SiteHeaderProps> = ({ navItems, breadcrumbs = [] }) 
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             aria-label="Open navigation menu"
-            className="rounded p-2 text-scout-navy hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scout-purple dark:text-white dark:hover:bg-white/10 xl:hidden"
+            className="shrink-0 rounded p-2 text-scout-navy hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scout-purple dark:text-white dark:hover:bg-white/10 xl:hidden"
           >
             <svg
               aria-hidden="true"
